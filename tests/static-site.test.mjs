@@ -37,13 +37,12 @@ test("browser client is read-only and discovers the current public laptop feed",
   assert.doesNotMatch(app, /localStorage|sessionStorage|indexedDB/);
 });
 
-test("masthead omits GitHub source links while the footer retains provenance", () => {
+test("the page has no GitHub source links and no footer", () => {
   const header = index.match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0];
-  const footer = index.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0];
   assert.ok(header, "dashboard has a masthead");
-  assert.doesNotMatch(header, /href=["']https:\/\/github\.com\//);
+  assert.doesNotMatch(index, /href=["']https:\/\/github\.com\//);
   assert.match(header, /data-theme-toggle/);
-  assert.match(footer, /href="https:\/\/github\.com\/JWKNT\/ngu-idle-dashboard"/);
+  assert.doesNotMatch(index, /<footer\b/);
 });
 
 test("dashboard exposes the player overview and complete progression reference", () => {
