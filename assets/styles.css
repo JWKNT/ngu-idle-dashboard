@@ -155,7 +155,7 @@ body { padding-bottom: 40px; font-size: 1rem; line-height: 1.5; }
 .allocation-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
 .allocation-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 9px 18px; padding: 13px 20px 13px 0; border-bottom: 1px solid var(--line); }
 .allocation-row + .allocation-row { padding-right: 0; padding-left: 20px; border-left: 1px solid var(--line); }
-.allocation-copy h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+.allocation-copy h3 { margin: 0; padding-left: .55rem; border-left: .2rem solid var(--resource); font-size: 1rem; font-weight: 600; }
 .allocation-copy p { margin: 3px 0 0; color: var(--muted); font-size: var(--text-ui, .875rem); }
 .allocation-value { text-align: right; }
 .allocation-value strong { display: block; color: var(--blue-dark); font: 600 16px/1.25 var(--mono); }
@@ -234,21 +234,48 @@ body { padding-bottom: 40px; font-size: 1rem; line-height: 1.5; }
 .branch-grid p { margin: 4px 0 1px; color: var(--muted-strong); font-size: var(--text-ui, .875rem); }
 .branch-grid small { color: var(--muted); font: var(--text-meta, .75rem)/1.4 var(--mono); }
 
-.allocation-row-wide { grid-column: 1 / -1; padding-right: 0; padding-left: 0 !important; border-left: 0 !important; }
-.purchase-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.energy-allocation .meter span { background: var(--energy-accent); }
-.magic-allocation .meter span { background: var(--magic-accent); }
-.res3-allocation .meter span { background: var(--r3-accent); }
+#resources { container-type: inline-size; }
+@container (min-width: 46rem) and (width < 61rem) {
+  .allocation-grid .res3-allocation { grid-column: 1 / -1; padding-left: 0; border-left: 0; }
+}
+.energy-allocation { --resource: var(--energy-accent); }
+.magic-allocation { --resource: var(--magic-accent); }
+.res3-allocation { --resource: var(--r3-accent); }
+.allocation-row .meter span { background: var(--resource); }
 .allocation-flow { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 18px; margin: 0; padding: 0; list-style: none; }
 .allocation-flow li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; overflow: hidden; padding: 5px 0 6px; border-bottom: 1px solid var(--line); }
 .allocation-flow li span, .allocation-flow li strong { position: relative; z-index: 1; font-size: var(--text-ui, .875rem); }
 .allocation-flow li span { color: var(--muted-strong); }
 .allocation-flow li strong { color: var(--blue-dark); font: 600 var(--text-ui, .875rem)/1.5 var(--mono); }
-.allocation-flow li i { position: absolute; bottom: 0; left: 0; height: 2px; max-width: 100%; background: var(--route-accent); opacity: .75; }
-.energy-allocation .allocation-flow li i { background: var(--energy-accent); }
-.magic-allocation .allocation-flow li i { background: var(--magic-accent); }
-.res3-allocation .allocation-flow li i { background: var(--r3-accent); }
+.allocation-flow li i { position: absolute; bottom: 0; left: 0; height: 2px; max-width: 100%; background: var(--resource); opacity: .75; }
 .allocation-flow .allocation-empty { display: block; color: var(--muted); font-size: var(--text-ui, .875rem); }
+
+/* Each column shares the same baseline for its balance and its meter.
+   The spending rows below follow the same thirds. */
+@container (min-width: 61rem) {
+  .allocation-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: .55rem; }
+  .allocation-grid .allocation-row {
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    padding-inline: 1rem;
+    align-items: baseline;
+  }
+  .allocation-copy { display: contents; }
+  .allocation-copy p { grid-column: 1 / -1; grid-row: 2; margin: 0; }
+  .allocation-value { grid-column: 2; grid-row: 1; }
+  .allocation-flow { grid-template-columns: minmax(0, 1fr); align-self: start; }
+  .allocation-row:first-child, .purchase-list article:nth-child(3n+1) { padding-left: 0; border-left: 0; }
+  .allocation-row:last-child, .purchase-list article:nth-child(3n) { padding-right: 0; }
+  .purchase-list article:nth-child(n+4) { border-top: 1px solid var(--line); }
+  .purchase-list article { align-content: start; }
+  .purchase-list h3 { font-weight: 600; color: var(--ink); }
+}
+@container (max-width: 46rem) {
+  .allocation-grid, .purchase-list { grid-template-columns: 1fr; }
+  .allocation-row + .allocation-row, .purchase-list article + article { padding-left: 0; border-left: 0; }
+}
+.allocation-row, .purchase-list article { overflow-wrap: anywhere; }
+.allocation-copy p, .purchase-list p, .growth-grid p { text-align: left; }
 
 .growth-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .growth-grid article { min-width: 0; padding: 13px 15px 12px 0; border-bottom: 1px solid var(--line-strong); border-top: 2px solid var(--line); }
