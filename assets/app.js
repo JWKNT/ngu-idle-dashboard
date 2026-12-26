@@ -27,6 +27,13 @@ exposes no mutation endpoint.
   let hasSnapshot = false;
 
   const byId = (id) => document.getElementById(id);
+  // Reveal the section before native fragment navigation in browsers that keep details closed.
+  for (const link of document.querySelectorAll(".preview-index a")) {
+    if (link.hash === window.location.hash) byId("run-details").open = true;
+    link.addEventListener("click", (event) => {
+      if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) byId("run-details").open = true;
+    });
+  }
   const number = (value, fallback = 0) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value) : fallback;
   const optionalNumber = (value) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value) : null;
   const text = (value, fallback = "—") => value === null || value === undefined || value === "" ? fallback : String(value);

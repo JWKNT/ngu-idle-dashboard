@@ -22,8 +22,8 @@
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261225-snapshot">
-    <script src="assets/app.js?v=20261225-snapshot" defer></script>
+    <link rel="stylesheet" href="assets/styles.css?v=20261225-preview">
+    <script src="assets/app.js?v=20261225-preview" defer></script>
   </head>
   <body data-site-tone="teal">
     <a class="skip-link" href="#dashboard">Skip to dashboard</a>
@@ -40,7 +40,7 @@
 
     <main id="dashboard" class="dashboard-shell">
       <section class="dashboard-intro" aria-labelledby="page-title">
-        <div><h1 id="page-title">Current run</h1><p id="objective" class="intro-copy">The dashboard reads the latest game snapshot. It cannot control the game.</p></div>
+        <div><h1 id="page-title">Current run</h1><p id="objective" class="intro-copy">This read-only dashboard shows the latest snapshot from the game.</p></div>
         <div class="connection-block"><p id="connection-state" class="connection-state" data-state="connecting">Connecting…</p><p id="connection-detail">Waiting for the first snapshot.</p></div>
       </section>
 
@@ -55,7 +55,7 @@
       <div id="stale-banner" class="notice" role="status" aria-live="polite" hidden></div>
       <div id="action-error-banner" class="notice notice-error" role="alert" aria-live="assertive" hidden></div>
       <details class="run-details" id="run-details">
-        <summary id="run-summary">Preview dashboard fields</summary>
+        <summary id="run-summary">Preview all fields</summary>
       <nav class="section-index" data-section-nav aria-label="Dashboard sections"><a href="#priorities">Priorities</a><a href="#now">Current action</a><a href="#resources">Allocation</a><a href="#growth">Growth</a><a href="#activity">Adventure</a><a href="#alerts">Diagnostics</a><a href="#combat">Combat</a><a href="#character">Character</a><a href="#inventory">Inventory</a><a href="#permanent">Permanent</a><a href="#unlocks">Unlocks</a><a href="#events">Events</a></nav>
 
       <section id="priorities" class="section-block priority-section" aria-labelledby="priorities-heading">
@@ -182,6 +182,14 @@
         <ol id="event-list" class="event-list"><li class="empty-event">Waiting for the live event stream.</li></ol>
       </section>
       </details>
+      <nav class="preview-index" aria-label="Preview dashboard sections">
+        <a href="#now">Current action<span>Rebirth timing and challenges</span></a>
+        <a href="#resources">Allocation<span>Energy, magic and purchases</span></a>
+        <a href="#growth">Growth<span>Augments, Wandoos and training</span></a>
+        <a href="#combat">Combat<span>Bosses, adventure and ITOPOD</span></a>
+        <a href="#inventory">Inventory<span>Items, boosts and daycare</span></a>
+        <a href="#permanent">Permanent progression<span>Perks, NGUs, hacks and wishes</span></a>
+      </nav>
     </main>
   </body>
 </html>
