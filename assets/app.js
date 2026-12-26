@@ -569,39 +569,63 @@ exposes no mutation endpoint.
     setText("growth-summary", `${[augmentEnergy > 0, wandoosTotal > 0, tmTotal > 0, atActive, activeNgus.length > 0].filter(Boolean).length} of 5 displayed systems active now.`);
   }
 
+  const journalMarks = new Map([
+    ["route", "M4 20h4V16H4zM18 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM8 18h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h4"],
+    ["loot", "m3 8 4-5h10l4 5-9 13ZM3 8h18M9 8l3 13 3-13-3-5Z"],
+    ["victory", "M7 3h10v6a5 5 0 0 1-10 0zM7 5H3c0 4 2 6 5 6m9-6h4c0 4-2 6-5 6m-4 3v6m-4 0h8"],
+    ["danger", "M12 3 2 20h20ZM12 9v4m0 3v.5"],
+  ]);
+
+  function journalMark(tone) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("d", journalMarks.get(tone) || journalMarks.get("route"));
+    svg.append(path);
+    return svg;
+  }
+
+  function itemGlance(item, equipped) {
+    const row = document.createElement("li");
+    const name = document.createElement("span");
+    name.textContent = text(item.name, `Item #${number(item.id)}`);
+    const detail = document.createElement("small");
+    const status = item.maxxed ? "MAXX" : "leveling";
+    detail.textContent = equipped ? text(item.slot, "Gear") + (item.maxxed ? " · MAXX" : "") : status;
+    const level = document.createElement("strong");
+    level.textContent = `Lv ${number(item.level)}`;
+    row.append(name, detail, level);
+    return row;
+  }
+
   function renderActivity(s, events) {
     const journal = byId("adventure-log-list");
     const records = Array.isArray(events) ? events : [];
     if (journal) journal.replaceChildren(...(records.length ? records.slice(0, 18).map((event) => {
       const item = document.createElement("li"); item.dataset.tone = text(event.tone, "route");
-      const meta = document.createElement("span"); meta.textContent = `${text(event.clock, "—")} · ${text(event.category, "Adventure")}`;
+      const meta = document.createElement("span");
+      const clock = document.createElement("small");
+      clock.textContent = text(event.clock, "—");
+      meta.append(text(event.category, "Adventure"), clock);
       const message = document.createElement("p"); message.textContent = text(event.message, "—");
-      item.append(meta, message); return item;
+      item.append(journalMark(item.dataset.tone), meta, message); return item;
     }) : [(() => { const item = document.createElement("li"); item.dataset.tone = "route"; item.textContent = "No Adventure outcomes have been recorded in this session yet."; return item; })()]));
-    setText("activity-summary", records.length ? `${records.length} useful outcomes from the current bot session · newest first` : "No current-session Adventure outcomes yet.");
+    setText("activity-summary", records.length ? `${records.length} ${records.length === 1 ? "event" : "events"} this session · newest first` : "No current-session Adventure outcomes yet.");
 
     const inventory = Array.isArray(s.inventoryItems) ? s.inventoryItems : [];
     setText("inventory-glance-summary", `${number(s.inventoryUsedSlots)} used · ${number(s.inventoryFreeSlots)} free`);
     setText("inventory-glance-policy", `${text(s.inventoryPressure, "pressure unknown")} · ${text(s.boostDecision || s.loadoutDecision, "policy pending")}`);
     const chosen = [...inventory].sort((a, b) => Number(a.maxxed) - Number(b.maxxed) || number(b.level) - number(a.level)).slice(0, 7);
     const glance = byId("inventory-glance-list");
-    glance?.replaceChildren(...(chosen.length ? chosen.map((item) => {
-      const row = document.createElement("li");
-      const name = document.createElement("span"); name.textContent = text(item.name, `Item #${number(item.id)}`);
-      const state = document.createElement("strong"); state.textContent = `Lv ${number(item.level)}${item.maxxed ? " · MAXX" : " · leveling"}`;
-      row.append(name, state); return row;
-    }) : [(() => { const row = document.createElement("li"); row.textContent = "No physical inventory items."; return row; })()]));
+    glance?.replaceChildren(...(chosen.length ? chosen.map((item) => itemGlance(item, false)) : [(() => { const row = document.createElement("li"); row.textContent = "No physical inventory items."; return row; })()]));
 
     const equipped = (Array.isArray(s.equippedGear) ? s.equippedGear : []).filter((item) => number(item.id) > 0);
     setText("gear-glance-summary", `${equipped.length} equipped`);
     setText("gear-glance-policy", text(s.loadoutObjective || s.loadoutDecision, "Active loadout objective pending."));
     const gearGlance = byId("gear-glance-list");
-    gearGlance?.replaceChildren(...(equipped.length ? equipped.map((item) => {
-      const row = document.createElement("li");
-      const name = document.createElement("span"); name.textContent = `${text(item.slot, "Gear")} · ${text(item.name, `Item #${number(item.id)}`)}`;
-      const state = document.createElement("strong"); state.textContent = `Lv ${number(item.level)}${item.maxxed ? " · MAXX" : ""}`;
-      row.append(name, state); return row;
-    }) : [(() => { const row = document.createElement("li"); row.textContent = "No gear is currently equipped."; return row; })()]));
+    gearGlance?.replaceChildren(...(equipped.length ? equipped.map((item) => itemGlance(item, true)) : [(() => { const row = document.createElement("li"); row.textContent = "No gear is currently equipped."; return row; })()]));
   }
 
   function renderCombatInventory(s) {
