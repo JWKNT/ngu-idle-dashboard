@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A thorough live, read-only NGU Idle progression dashboard.">
+    <meta name="description" content="A read-only view of the current NGU Idle run, from rebirth decisions to equipment and resources.">
     <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="https://jehlp.net/ngu-idle-dashboard/">
     <meta property="og:type" content="website">
@@ -22,8 +22,8 @@
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261129-no-footer">
-    <script src="assets/app.js?v=20261002-poll-recovery" defer></script>
+    <link rel="stylesheet" href="assets/styles.css?v=20261225-snapshot">
+    <script src="assets/app.js?v=20261225-snapshot" defer></script>
   </head>
   <body data-site-tone="teal">
     <a class="skip-link" href="#dashboard">Skip to dashboard</a>
@@ -40,10 +40,11 @@
 
     <main id="dashboard" class="dashboard-shell">
       <section class="dashboard-intro" aria-labelledby="page-title">
-        <div><h1 id="page-title">Current run</h1><p id="objective" class="intro-copy">Waiting for live state.</p></div>
-        <div class="connection-block"><p id="connection-state" class="connection-state" data-state="connecting">Connecting to laptop…</p><p id="connection-detail">Read-only live state.</p></div>
+        <div><h1 id="page-title">Current run</h1><p id="objective" class="intro-copy">The dashboard reads the latest game snapshot. It cannot control the game.</p></div>
+        <div class="connection-block"><p id="connection-state" class="connection-state" data-state="connecting">Connecting…</p><p id="connection-detail">Waiting for the first snapshot.</p></div>
       </section>
 
+      <noscript><p>Enable JavaScript to receive game snapshots.</p></noscript>
       <dl class="headline-metrics" aria-label="Current progression summary">
         <div><dt>Rebirth</dt><dd id="metric-rebirth">—</dd><dd id="metric-rebirth-note" class="metric-note">waiting for optimizer</dd></div>
         <div><dt>Challenge</dt><dd id="metric-challenge">—</dd><dd id="metric-challenge-note" class="metric-note">waiting for admission evidence</dd></div>
@@ -53,11 +54,13 @@
       </dl>
       <div id="stale-banner" class="notice" role="status" aria-live="polite" hidden></div>
       <div id="action-error-banner" class="notice notice-error" role="alert" aria-live="assertive" hidden></div>
+      <details class="run-details" id="run-details">
+        <summary id="run-summary">Preview dashboard fields</summary>
       <nav class="section-index" data-section-nav aria-label="Dashboard sections"><a href="#priorities">Priorities</a><a href="#now">Current action</a><a href="#resources">Allocation</a><a href="#growth">Growth</a><a href="#activity">Adventure</a><a href="#alerts">Diagnostics</a><a href="#combat">Combat</a><a href="#character">Character</a><a href="#inventory">Inventory</a><a href="#permanent">Permanent</a><a href="#unlocks">Unlocks</a><a href="#events">Events</a></nav>
 
       <section id="priorities" class="section-block priority-section" aria-labelledby="priorities-heading">
         <div class="section-heading"><div><h2 id="priorities-heading">Priorities</h2></div><p id="priority-summary" class="section-meta"></p></div>
-        <ol id="priority-list" class="priority-list"><li><span class="priority-rank">1</span><div><strong>Waiting for live priorities</strong></div></li></ol>
+        <ol id="priority-list" class="priority-list"><li><div><strong>Waiting for priorities</strong></div></li></ol>
       </section>
 
       <section id="now" class="section-block now-section" aria-labelledby="route-heading">
@@ -178,7 +181,7 @@
         <div class="section-heading"><div><h2 id="events-heading">Key events</h2></div><p class="section-meta">Current session</p></div>
         <ol id="event-list" class="event-list"><li class="empty-event">Waiting for the live event stream.</li></ol>
       </section>
-
+      </details>
     </main>
   </body>
 </html>

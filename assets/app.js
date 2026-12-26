@@ -24,6 +24,7 @@ exposes no mutation endpoint.
   const requestTimeoutMs = 10000;
   let polling = false;
   let lastSequence = -1;
+  let hasSnapshot = false;
 
   const byId = (id) => document.getElementById(id);
   const number = (value, fallback = 0) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value) : fallback;
@@ -948,6 +949,13 @@ exposes no mutation endpoint.
     renderEvents(envelope.events);
     refreshTableFilters();
     lastSequence = number(s.decisionSequence, lastSequence);
+    // A stale snapshot is still useful. Only fold the empty reference before the first render.
+    if (!hasSnapshot) {
+      byId("dashboard").dataset.snapshot = "available";
+      byId("run-details").open = true;
+      byId("run-summary").hidden = true;
+      hasSnapshot = true;
+    }
   }
 
   async function poll() {
@@ -965,10 +973,14 @@ exposes no mutation endpoint.
     } catch (error) {
       if (publicFeed && Date.now() >= nextEndpointDiscovery) endpoint = "";
       setConnection("offline", publicFeed
-        ? "The laptop feed is unavailable. The laptop must be awake. The game and dashboard bridge must run."
+        ? "The laptop must be awake with the game and dashboard bridge running."
         : "The bot dashboard bridge is not responding. Start the automation client.");
       byId("stale-banner").hidden = false;
-      byId("stale-banner").textContent = "Live game state is unavailable.";
+      const banner = byId("stale-banner");
+      const message = hasSnapshot
+        ? "The last snapshot remains on screen. It may be out of date. The dashboard will try again automatically."
+        : "No snapshot is available. The dashboard will try again automatically.";
+      if (banner.textContent !== message) banner.textContent = message;
     } finally {
       window.clearTimeout(timeout);
       polling = false;

@@ -68,6 +68,8 @@ test("a stalled local feed times out and releases the polling lock", async () =>
   assert.equal(ui.requests[0].options.signal.aborted, true);
   assert.equal(ui.get("connection-state").dataset.state, "offline");
   assert.equal(ui.get("stale-banner").hidden, false);
+  assert.match(ui.get("stale-banner").textContent, /No snapshot is available/);
+  assert.notEqual(ui.get("run-details").open, true);
   ui.tick();
   await flush();
   assert.equal(ui.requests.length, 2);
